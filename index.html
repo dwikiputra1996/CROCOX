@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CROCOX — The Anti-Rug Revolution</title>
+<style>
+  /* ---------- Fonts + Base ---------- */
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;700&display=swap');
+  :root{
+    --bg-1:#020507;
+    --neon1:#00ffe0;
+    --neon2:#00ff8a;
+    --neon3:#00c3ff;
+    --muted:#a8fff6;
+    --card-bg:rgba(5,8,10,0.55);
+    --glass: rgba(255,255,255,0.03);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#000814 0%, #000 100%);color:var(--neon1);font-family:Rajdhani, Arial, sans-serif;scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+
+  /* ---------- Animated full-screen grid ---------- */
+  .bg-grid{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      linear-gradient(0deg, rgba(0,255,204,0.04) 1px, transparent 1px) 0 0/ 40px 40px,
+      linear-gradient(90deg, rgba(0,255,204,0.04) 1px, transparent 1px) 0 0/ 40px 40px;
+    transform:translateZ(0);
+    animation: gridMove 5s linear infinite;
+    opacity:0.75;
+    mix-blend-mode:screen;
+  }
+  @keyframes gridMove{ 
+    0%{ transform:translate(0,0) scale(1); filter:blur(0px) hue-rotate(0deg);}
+    50%{ transform:translate(-30px,-20px) scale(1.02); filter:blur(.5px) hue-rotate(5deg);}
+    100%{ transform:translate(0,0) scale(1); filter:blur(0px) hue-rotate(0deg);}
+  }
+
+  /* subtle vignette overlay */
+  .bg-overlay{ position:fixed;inset:0;z-index:1; background:radial-gradient(circle at 40% 30%, rgba(0,0,0,0) 20%, rgba(0,0,0,0.6) 70%);pointer-events:none; }
+
+  /* ---------- Page container ---------- */
+  .page{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:36px;}
+
+  /* ---------- Header (sticky minimal) ---------- */
+  header{position:sticky;top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;background:transparent;z-index:4}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{
+    width:46px;height:46px;border-radius:10px;
+    background:linear-gradient(135deg,var(--neon3),var(--neon1));box-shadow:0 6px 40px rgba(0,197,255,0.08);
+  }
+  nav{display:flex;gap:12px;align-items:center}
+  nav a{color:var(--muted);font-size:14px;padding:8px;border-radius:8px}
+  nav a:hover{color:var(--neon1);box-shadow:0 8px 40px rgba(0,255,200,0.03)}
+
+  /* ---------- Hero ---------- */
+  #hero{height:92vh;display:flex;align-items:center;padding-top:20px;padding-bottom:20px}
+  .hero-inner{display:grid;grid-template-columns:1fr 460px;gap:36px;align-items:center;width:100%}
+  .hero-left{padding-right:6px}
+  .kicker{display:inline-block;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg, rgba(0,255,224,0.04), rgba(0,255,138,0.02));color:var(--muted);font-size:13px;margin-bottom:16px}
+  h1{font-family:Orbitron, Rajdhani, sans-serif;font-size:44px;margin:0 0 10px;line-height:1.02;background:linear-gradient(90deg,var(--neon1),var(--neon2),var(--neon3));-webkit-background-clip:text;color:transparent;text-shadow:0 0 30px rgba(0,255,200,0.06)}
+  .hero-desc{color:var(--muted);max-width:620px;font-size:16px}
+  .hero-ctas{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap}
+  .btn-primary{background:linear-gradient(90deg,var(--neon1),var(--neon2));border:none;padding:12px 20px;border-radius:10px;color:#000;font-weight:700;box-shadow:0 10px 60px rgba(0,255,200,0.06);cursor:pointer}
+  .btn-ghost{background:transparent;border:1px solid rgba(0,255,200,0.06);padding:10px 16px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+  /* ---------- Hero art (parallax + breathe) ---------- */
+  .hero-card{background:var(--card-bg);border-radius:16px;padding:16px;border:1px solid rgba(0,255,200,0.03);box-shadow:0 20px 60px rgba(0,0,0,0.6);display:flex;flex-direction:column;align-items:center;gap:12px;backdrop-filter: blur(6px)}
+  .art{
+    width:420px;height:420px;border-radius:12px;background:#000 center/cover no-repeat;overflow:hidden;position:relative;
+    box-shadow:0 0 40px rgba(0,255,200,0.06);
+    transition:transform .9s cubic-bezier(.2,.9,.2,1), box-shadow .6s;
+  }
+  .art.pulse{ animation:artPulse 5s ease-in-out infinite; }
+  @keyframes artPulse{
+    0%{ transform:scale(1); box-shadow:0 0 30px rgba(0,255,200,0.04) }
+    50%{ transform:scale(1.02); box-shadow:0 0 90px rgba(0,255,200,0.16) }
+    100%{ transform:scale(1); box-shadow:0 0 30px rgba(0,255,200,0.04) }
+  }
+  /* smaller art for mobile */
+  .art img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* ---------- Section styles ---------- */
+  section.content{padding:80px 20px;max-width:1100px;margin:0 auto;position:relative;z-index:2}
+  .section-title{font-size:30px;margin-bottom:18px;background:linear-gradient(90deg,var(--neon1),var(--neon3));-webkit-background-clip:text;color:transparent}
+  .muted{color:var(--muted)}
+
+  /* ---------- Feature cards ---------- */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:12px;border:1px solid rgba(0,255,200,0.03);box-shadow:0 10px 40px rgba(0,0,0,0.6)}
+  .card h3{margin:0 0 8px}
+  .card p{color:var(--muted);margin:0;font-size:14px}
+
+  /* ---------- Glowing dividers ---------- */
+  .divider{height:2px;margin:36px auto;width:80%;border-radius:2px;background:linear-gradient(90deg, rgba(0,255,200,0.06), rgba(0,255,200,0.22), rgba(0,255,200,0.06));box-shadow:0 6px 30px rgba(0,255,200,0.03)}
+  .divider.strong{height:4px}
+
+  /* ---------- Footer ---------- */
+  footer{padding:40px 20px;text-align:center;color:var(--muted);border-top:1px solid rgba(0,255,200,0.02);margin-top:40px}
+
+  /* ---------- Entrance animations ---------- */
+  .fade-up{opacity:0;transform:translateY(12px);animation:fadeUp .6s forwards}
+  @keyframes fadeUp{to{opacity:1;transform:none}}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:1000px){
+    .hero-inner{grid-template-columns:1fr;gap:22px}
+    .art{width:340px;height:340px}
+    .art img{object-position:center}
+    .grid-3{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:620px){
+    .art{width:280px;height:280px}
+    h1{font-size:26px}
+    .grid-3{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Animated background + overlay -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div class="page">
+
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div style="line-height:1;">
+          <div style="font-weight:700">CROCOX</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Anti-Rug Movement</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#mission">Mission</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#community">Community</a>
+        <a href="#" class="btn-ghost" onclick="alert('Telegram link placeholder')">Join</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <main id="hero" class="fade-up">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="kicker">Community First · Anti-Rug · Pump.fun Pioneer</div>
+          <h1>CROCOX</h1>
+          <div class="hero-desc muted">
+            CROCOX is the professional memecoin built to protect holders and restore fairness.  
+            Launching on <strong>Pump.fun</strong>, CROCOX rejects rug pulls and welcomes transparent, community-led growth.
+          </div>
+
+          <div class="hero-ctas" style="margin-top:20px">
+            <button class="btn-primary" onclick="document.getElementById('tokenomics').scrollIntoView({behavior:'smooth'})">View Tokenomics</button>
+            <button class="btn-ghost" onclick="document.getElementById('community').scrollIntoView({behavior:'smooth'})">Join Community</button>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-hidden="false">
+          <div id="art" class="art pulse" data-parallax>
+            <!-- image is loaded via <img> to ensure Pythonista compatibility -->
+            <img src="crocox.PNG" alt="CROCOX Hero">
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+            <div style="font-size:12px;color:var(--muted)"><strong>Supply</strong><div style="font-size:13px">1,000,000,000</div></div>
+            <div style="font-size:12px;color:var(--muted)"><strong>Chain</strong><div style="font-size:13px">Solana</div></div>
+            <div style="font-size:12px;color:var(--muted)"><strong>Symbol</strong><div style="font-size:13px">$CROCOX</div></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <div class="divider strong" aria-hidden="true"></div>
+
+    <!-- MISSION -->
+    <section id="mission" class="content fade-up">
+      <h2 class="section-title">Our Mission</h2>
+      <p class="muted">CROCOX stands for trust, transparency, and community power. We reject the culture of rug pulls and false hype — instead we build fair launches and verifiable mechanics. Launched on Pump.fun, CROCOX is a movement that puts holders first.</p>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- TOKENOMICS -->
+    <section id="tokenomics" class="content fade-up">
+      <h2 class="section-title">Tokenomics</h2>
+      <div class="grid-3" style="margin-top:16px">
+        <div class="card">
+          <h3>Total Supply</h3>
+          <p class="muted">1,000,000,000 CROCOX</p>
+        </div>
+        <div class="card">
+          <h3>Distribution</h3>
+          <p class="muted">Community & Liquidity focused — Presale/listing mechanics aligned to fair-launch principles; team tokens reserved and timelocked where applicable.</p>
+        </div>
+        <div class="card">
+          <h3>Security</h3>
+          <p class="muted">Ownership proofs, audits planned, and community governance to prevent rug pulls or sudden admin changes.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- FEATURES -->
+    <section id="community" class="content fade-up">
+      <h2 class="section-title">Join the Movement</h2>
+      <div class="grid-3" style="margin-top:16px">
+        <div class="card">
+          <h3>Community Trust</h3>
+          <p class="muted">Transparent decisions, public roadmaps, and community votes on major changes.</p>
+        </div>
+        <div class="card">
+          <h3>Rewards & Staking</h3>
+          <p class="muted">Designs for long-term holders — staking pools and rewards to support real commitment.</p>
+        </div>
+        <div class="card">
+          <h3>Fair Launch</h3>
+          <p class="muted">Listing on Pump.fun as the fair-launch pioneer — accessible, auditable, and community-driven.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:22px">
+        <button class="btn-primary" onclick="alert('Join link placeholder — replace with your Telegram/X/Discord')">Join CROCOX Community</button>
+      </div>
+    </section>
+
+    <div class="divider strong" aria-hidden="true"></div>
+
+    <!-- FOOTER -->
+    <footer class="fade-up">
+      <div style="max-width:900px;margin:0 auto">
+        <div style="margin-bottom:8px">© 2025 <strong>CROCOX</strong> — The Anti-Rug Revolution</div>
+        <div style="color:var(--muted);font-size:13px">Built for fairness. Powered by Pump.fun. This page is for informational purposes only. DYOR.</div>
+      </div>
+    </footer>
+
+  </div>
+
+<script>
+  // small parallax for art: moves slightly with scroll
+  (function(){
+    const art = document.querySelector('[data-parallax]');
+    if(!art) return;
+    function onScroll(){
+      const rect = art.getBoundingClientRect();
+      const mid = window.innerHeight/2;
+      const dist = rect.top - mid;
+      const max = 40;
+      const val = Math.max(Math.min(dist/20, max), -max);
+      art.style.transform = `translateY(${val* -0.12}px)`;
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive:true});
+  })();
+
+  // reveal animations: simple stagger
+  window.addEventListener('load', ()=>{
+    document.querySelectorAll('.fade-up').forEach((el,i)=>{
+      el.style.animationDelay = (i*120) + 'ms';
+      el.style.animation = 'fadeUp .6s forwards';
+    });
+  });
+</script>
+</body>
+</html>
